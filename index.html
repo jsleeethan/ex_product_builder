@@ -126,7 +126,7 @@
             <button id="theme-toggle" onclick="toggleTheme()">🌓 다크모드 전환</button>
         </div>
 
-        <h1>행운의 5게임 추천</h1>
+        <h1>행운의 3게임 추천</h1>
         
         <div id="lotto-display">
             </div>
@@ -170,12 +170,12 @@
             return ball;
         }
 
-        // 5세트 생성 실행 함수
+        // 3세트 생성 실행 함수
         function generateFiveGames() {
             const display = document.getElementById('lotto-display');
             display.innerHTML = ''; // 초기화
 
-            for(let i = 0; i < 5; i++) {
+            for(let i = 0; i < 3; i++) {
                 const row = document.createElement('div');
                 row.className = 'lotto-row';
                 row.style.animationDelay = (i * 0.1) + 's'; // 순차적 등장 효과
