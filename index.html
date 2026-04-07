@@ -3,140 +3,423 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="로또 6/45 번호 생성기 - 무료 랜덤 번호 추천, 당첨 확률 분석, 번호 선택 가이드까지. 행운의 로또 번호를 지금 바로 확인하세요.">
+    <meta name="keywords" content="로또 번호 생성기, 로또 6/45, 로또 당첨 확률, 로또 번호 추천, 로또 가이드">
+    <meta property="og:title" content="프리미엄 로또 번호 생성기 | 로또 6/45 완벽 가이드">
+    <meta property="og:description" content="무료 로또 번호 생성, 당첨 확률 분석, 번호 선택 전략까지 한곳에서 확인하세요.">
+    <meta property="og:type" content="website">
     <meta name="google-adsense-account" content="ca-pub-3045904119651680">
-    <title>프리미엄 로또 번호 생성기</title>
+    <title>프리미엄 로또 번호 생성기 | 로또 6/45 완벽 가이드</title>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3045904119651680"
          crossorigin="anonymous"></script>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
         :root {
             --bg-color: #f0f2f5;
             --container-bg: #ffffff;
             --text-color: #333333;
+            --text-secondary: #666666;
             --primary-blue: #4A90E2;
+            --primary-blue-light: rgba(74, 144, 226, 0.1);
+            --border-color: #e0e0e0;
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --section-bg: #f8f9fa;
         }
 
-        /* 다크모드 변수 설정 */
         [data-theme='dark'] {
-            --bg-color: #1a1a1a;
-            --container-bg: #2d2d2d;
-            --text-color: #ffffff;
+            --bg-color: #121212;
+            --container-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --text-secondary: #aaaaaa;
             --primary-blue: #64b5f6;
+            --primary-blue-light: rgba(100, 181, 246, 0.1);
+            --border-color: #333333;
+            --card-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            --section-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Pretendard', sans-serif;
+            font-family: 'Noto Sans KR', sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 40px 20px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            line-height: 1.8;
         }
 
-        .container {
+        /* ===== 네비게이션 ===== */
+        nav {
             background: var(--container-bg);
-            padding: 2rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            text-align: center;
-            width: 100%;
-            max-width: 500px;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
         }
 
-        .header-controls {
+        .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 20px;
             display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
         }
 
         #theme-toggle {
             cursor: pointer;
-            padding: 8px 12px;
+            padding: 6px 12px;
             border-radius: 20px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border-color);
             background: transparent;
             color: var(--text-color);
             font-size: 0.8rem;
+        }
+
+        /* 모바일 메뉴 */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-color);
+        }
+
+        /* ===== 공통 섹션 ===== */
+        .section {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-alt {
+            background: var(--section-bg);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+            color: var(--text-color);
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* ===== 히어로 섹션 ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            background: linear-gradient(135deg, var(--primary-blue-light), transparent);
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+        }
+
+        .generator-box {
+            background: var(--container-bg);
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 560px;
+            margin: 0 auto;
+            box-shadow: var(--card-shadow);
+        }
+
+        .generator-box h2 {
+            font-size: 1.3rem;
+            margin-bottom: 24px;
         }
 
         .lotto-row {
             display: flex;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 15px;
-            padding: 15px;
-            background: rgba(0,0,0,0.03);
+            margin-bottom: 12px;
+            padding: 14px;
+            background: var(--section-bg);
             border-radius: 12px;
             animation: slideUp 0.4s ease;
         }
 
-        [data-theme='dark'] .lotto-row {
-            background: rgba(255,255,255,0.05);
+        .lotto-row .game-label {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            min-width: 28px;
         }
 
         .ball {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: bold;
-            font-size: 1rem;
-            box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+            font-size: 0.95rem;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
         }
 
-        /* 로또 색상 규격 */
         .ball-1 { background: #fbc400; }
         .ball-11 { background: #69c8f2; }
         .ball-21 { background: #ff7272; }
         .ball-31 { background: #aaa; }
         .ball-41 { background: #b0d840; }
 
-        .btn-group {
-            margin-top: 25px;
-        }
-
-        button.generate-btn {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
+        .generate-btn {
+            padding: 16px 48px;
+            font-size: 1.15rem;
+            font-weight: 700;
             background-color: var(--primary-blue);
             color: white;
             border: none;
             border-radius: 12px;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            margin-top: 20px;
+            transition: transform 0.2s, opacity 0.2s;
         }
 
-        button:hover { opacity: 0.9; transform: translateY(-2px); }
-        button:active { transform: translateY(0); }
+        .generate-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+        .generate-btn:active { transform: translateY(0); }
 
-        /* 제휴 문의 폼 스타일 */
-        .contact-container {
-            margin-top: 30px;
+        /* ===== 카드 그리드 ===== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
         }
 
-        .contact-container h2 {
-            margin-bottom: 20px;
+        .card {
+            background: var(--container-bg);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== 확률 테이블 ===== */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .stats-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--container-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .stats-table th,
+        .stats-table td {
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .stats-table th {
+            background: var(--primary-blue);
+            color: white;
+            font-weight: 700;
+        }
+
+        .stats-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .stats-table tr:hover td {
+            background: var(--primary-blue-light);
+        }
+
+        /* ===== 콘텐츠 아티클 ===== */
+        .article-content {
+            background: var(--container-bg);
+            border-radius: 16px;
+            padding: 40px 36px;
+            box-shadow: var(--card-shadow);
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .article-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 28px 0 12px;
+            color: var(--primary-blue);
+        }
+
+        .article-content h3:first-child {
+            margin-top: 0;
+        }
+
+        .article-content p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .article-content ul,
+        .article-content ol {
+            margin: 0 0 16px 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .article-content li {
+            margin-bottom: 8px;
+            line-height: 1.7;
+        }
+
+        /* ===== FAQ ===== */
+        .faq-list {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--container-bg);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 20px 24px;
+            background: none;
+            border: none;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        .faq-question::after {
+            content: '+';
             font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--primary-blue);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        /* ===== 제휴 문의 ===== */
+        .contact-section {
+            max-width: 560px;
+            margin: 0 auto;
         }
 
         .contact-form {
+            background: var(--container-bg);
+            border-radius: 16px;
+            padding: 36px 32px;
+            box-shadow: var(--card-shadow);
             display: flex;
             flex-direction: column;
-            gap: 15px;
-            text-align: left;
+            gap: 16px;
         }
 
         .form-group {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 6px;
         }
 
         .form-group label {
@@ -146,10 +429,11 @@
 
         .form-group input,
         .form-group textarea {
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             font-size: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
             background: var(--bg-color);
             color: var(--text-color);
             transition: border-color 0.3s;
@@ -166,41 +450,135 @@
             resize: vertical;
         }
 
-        button.submit-btn {
-            padding: 15px;
+        .submit-btn {
+            padding: 14px;
             font-size: 1rem;
-            font-weight: bold;
-            background-color: #28a745;
+            font-weight: 700;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--primary-blue);
             color: white;
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            margin-top: 10px;
+            transition: opacity 0.2s;
         }
 
-        /* 광고 영역 스타일 */
+        .submit-btn:hover { opacity: 0.9; }
+
+        /* ===== 광고 영역 ===== */
         .ad-container {
-            width: 100%;
-            max-width: 500px;
-            margin: 20px auto;
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 20px;
             text-align: center;
-            min-height: 100px;
             overflow: hidden;
         }
 
-        .ad-container ins {
-            display: block;
+        /* ===== 푸터 ===== */
+        footer {
+            background: var(--container-bg);
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
         }
 
+        .footer-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-copy {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* ===== 애니메이션 ===== */
         @keyframes slideUp {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 반응형 ===== */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .section { padding: 40px 16px; }
+            .section-title { font-size: 1.5rem; }
+            .generator-box { padding: 28px 20px; }
+            .article-content { padding: 28px 22px; }
+            .ball { width: 36px; height: 36px; font-size: 0.85rem; }
+            .nav-links { display: none; }
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: var(--container-bg);
+                border-bottom: 1px solid var(--border-color);
+                padding: 16px 20px;
+                gap: 16px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            .menu-toggle { display: block; }
         }
     </style>
 </head>
 <body data-theme="light">
 
-    <!-- 상단 광고 -->
+    <!-- ===== 네비게이션 ===== -->
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">LottoLab</a>
+            <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="메뉴 열기">&#9776;</button>
+            <ul class="nav-links">
+                <li><a href="#generator">번호 생성</a></li>
+                <li><a href="#guide">로또 가이드</a></li>
+                <li><a href="#probability">당첨 확률</a></li>
+                <li><a href="#tips">번호 선택 팁</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">문의</a></li>
+                <li><button id="theme-toggle" onclick="toggleTheme()">다크모드</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== 히어로 + 번호 생성기 ===== -->
+    <section class="hero" id="generator">
+        <div class="section" style="padding-top:40px; padding-bottom:40px;">
+            <h1>나만의 행운 번호를 만나보세요</h1>
+            <p>로또 6/45 랜덤 번호 생성기로 이번 주 행운의 번호를 확인하세요.</p>
+
+            <div class="generator-box">
+                <h2>번호 생성기</h2>
+                <div id="lotto-display"></div>
+                <button class="generate-btn" onclick="generateGames()">번호 뽑기</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 광고 1 (히어로 아래, 충분한 콘텐츠 뒤) ===== -->
     <div class="ad-container">
         <ins class="adsbygoogle"
              style="display:block"
@@ -208,63 +586,150 @@
              data-ad-slot="auto"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 
-    <div class="container">
-        <div class="header-controls">
-            <button id="theme-toggle" onclick="toggleTheme()">🌓 다크모드 전환</button>
-        </div>
+    <!-- ===== 로또 6/45 가이드 ===== -->
+    <section class="section-alt" id="guide">
+        <div class="section">
+            <h2 class="section-title">로또 6/45 완벽 가이드</h2>
+            <p class="section-subtitle">로또를 처음 접하는 분부터 숙련된 구매자까지, 알아두면 유용한 로또의 모든 것을 정리했습니다.</p>
 
-        <h1>행운의 3게임 추천</h1>
-        
-        <div id="lotto-display">
+            <div class="article-content">
+                <h3>로또 6/45란?</h3>
+                <p>로또 6/45는 1부터 45까지의 숫자 중 6개를 선택하여 추첨 번호와 일치하는 개수에 따라 당첨금을 지급하는 대한민국 대표 복권입니다. 2002년 12월 첫 추첨을 시작으로 매주 토요일 오후 8시 45분에 MBC에서 생방송으로 추첨이 진행됩니다.</p>
+
+                <h3>추첨 방식</h3>
+                <p>추첨은 자동 추첨기를 사용하여 진행됩니다. 1부터 45까지 번호가 적힌 공 중에서 무작위로 6개의 당첨 번호와 1개의 보너스 번호를 선택합니다. 보너스 번호는 2등 당첨 여부를 결정하는 데 사용됩니다.</p>
+
+                <h3>로또 구매 방법</h3>
+                <ol>
+                    <li><strong>오프라인 구매:</strong> 전국 로또 판매점에서 1장당 1,000원에 구매할 수 있습니다. 수동(직접 번호 선택), 자동(기계가 랜덤 선택), 반자동(일부 번호만 직접 선택)을 선택할 수 있습니다.</li>
+                    <li><strong>온라인 구매:</strong> 동행복권 공식 웹사이트에서 회원 가입 후 1회 최대 5,000원(5게임)까지 구매 가능합니다. 구매 시간은 매주 금요일 오후 6시부터 토요일 오후 8시까지입니다.</li>
+                </ol>
+
+                <h3>당첨금 수령 방법</h3>
+                <ul>
+                    <li><strong>5만원 이하:</strong> 전국 로또 판매점에서 즉시 수령</li>
+                    <li><strong>5만원 초과 ~ 200만원 이하:</strong> NH농협은행 전국 지점에서 수령</li>
+                    <li><strong>200만원 초과:</strong> NH농협은행 본점에서 수령 (신분증 필수)</li>
+                </ul>
+                <p>당첨금 지급 기한은 추첨일로부터 1년입니다. 기한 내 수령하지 않은 당첨금은 복권기금으로 귀속됩니다. 당첨금에는 소득세 22%(지방소득세 포함)가 원천징수되며, 5만원 이하 소액 당첨금은 비과세입니다.</p>
+
+                <h3>당첨 번호 색상 구분</h3>
+                <p>로또 번호는 범위에 따라 고유한 색상으로 구분됩니다. 이 색상 체계는 공식 추첨 방송에서도 동일하게 사용됩니다.</p>
+                <ul>
+                    <li><strong style="color:#fbc400;">1~10번:</strong> 노란색 계열</li>
+                    <li><strong style="color:#69c8f2;">11~20번:</strong> 파란색 계열</li>
+                    <li><strong style="color:#ff7272;">21~30번:</strong> 빨간색 계열</li>
+                    <li><strong style="color:#888;">31~40번:</strong> 회색 계열</li>
+                    <li><strong style="color:#b0d840;">41~45번:</strong> 초록색 계열</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 당첨 확률 ===== -->
+    <section id="probability">
+        <div class="section">
+            <h2 class="section-title">등수별 당첨 확률</h2>
+            <p class="section-subtitle">로또 6/45의 각 등수별 조건과 확률, 평균 당첨금을 한눈에 확인하세요.</p>
+
+            <div class="table-wrapper">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>등수</th>
+                            <th>당첨 조건</th>
+                            <th>확률</th>
+                            <th>평균 당첨금</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1등</strong></td>
+                            <td>6개 번호 모두 일치</td>
+                            <td>1 / 8,145,060</td>
+                            <td>약 20억원 이상</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2등</strong></td>
+                            <td>5개 + 보너스 번호 일치</td>
+                            <td>1 / 1,357,510</td>
+                            <td>약 5,000만원</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3등</strong></td>
+                            <td>5개 번호 일치</td>
+                            <td>1 / 35,724</td>
+                            <td>약 150만원</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4등</strong></td>
+                            <td>4개 번호 일치</td>
+                            <td>1 / 733</td>
+                            <td>고정 5만원</td>
+                        </tr>
+                        <tr>
+                            <td><strong>5등</strong></td>
+                            <td>3개 번호 일치</td>
+                            <td>1 / 45</td>
+                            <td>고정 5,000원</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
-        <div class="btn-group">
-            <button class="generate-btn" onclick="generateFiveGames()">지금 번호 뽑기</button>
+            <div class="article-content" style="margin-top: 32px;">
+                <h3>확률로 보는 로또</h3>
+                <p>로또 1등 당첨 확률인 814만 5,060분의 1은 어느 정도일까요? 이를 일상적인 비유로 표현하면, 서울 인구(약 950만 명) 전체가 각각 1장씩 구매했을 때 그중 1명만 1등에 당첨되는 수준입니다. 벼락에 맞을 확률(약 100만분의 1)보다도 약 8배 더 낮은 확률입니다.</p>
+                <p>반면 5등(3개 일치)의 확률은 45분의 1로, 매주 꾸준히 5게임씩 구매한다면 약 2주에 한 번 꼴로 5등에 당첨될 수 있는 수준입니다. 5등 당첨금 5,000원으로 구매 비용(5,000원)을 회수할 수 있어 일종의 손익분기점 역할을 합니다.</p>
+            </div>
         </div>
+    </section>
 
-        <!-- 중간 광고 (번호 생성과 제휴 문의 사이) -->
-        <div class="ad-container" style="margin-top:25px;">
-            <ins class="adsbygoogle"
-                 style="display:block"
-                 data-ad-client="ca-pub-3045904119651680"
-                 data-ad-slot="auto"
-                 data-ad-format="auto"
-                 data-full-width-responsive="true"></ins>
-            <script>
-                 (adsbygoogle = window.adsbygoogle || []).push({});
-            </script>
+    <!-- ===== 번호 선택 전략 ===== -->
+    <section class="section-alt" id="tips">
+        <div class="section">
+            <h2 class="section-title">번호 선택 가이드</h2>
+            <p class="section-subtitle">로또는 완전한 무작위 추첨이지만, 더 현명하게 번호를 선택하는 방법은 있습니다.</p>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">&#127919;</div>
+                    <h3>골고루 분산 선택</h3>
+                    <p>1~45를 5개 구간으로 나눠 각 구간에서 번호를 선택하면 치우치지 않는 조합을 만들 수 있습니다. 실제 당첨 번호도 특정 구간에 몰리기보다 고르게 분포되는 경향이 있습니다.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128202;</div>
+                    <h3>홀짝 비율 고려</h3>
+                    <p>역대 당첨 번호를 분석하면 홀수와 짝수가 3:3 또는 4:2 비율로 나오는 경우가 가장 많습니다. 홀수 또는 짝수로만 구성된 조합은 통계적으로 매우 드뭅니다.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128176;</div>
+                    <h3>인기 번호 피하기</h3>
+                    <p>생일, 기념일 등으로 1~31번 사이 번호를 선택하는 사람이 많습니다. 32~45 범위의 번호를 포함하면 당첨 시 다른 사람과 당첨금을 나눌 확률을 줄일 수 있습니다.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128290;</div>
+                    <h3>연속 번호 활용</h3>
+                    <p>역대 당첨 번호 중 연속된 2개 이상의 번호가 포함된 경우가 약 60% 이상입니다. 예를 들어 (7, 8) 또는 (23, 24)와 같은 연속 번호를 1~2세트 포함해 보세요.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#128200;</div>
+                    <h3>합계 범위 참고</h3>
+                    <p>당첨 번호 6개의 합계는 대부분 100~175 범위에 분포합니다. 자신이 선택한 번호의 합계가 이 범위 안에 있는지 확인하면 극단적인 조합을 피할 수 있습니다.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">&#9888;&#65039;</div>
+                    <h3>주의할 점</h3>
+                    <p>로또는 매 추첨이 독립적인 사건이므로 이전 당첨 번호가 다음 결과에 영향을 주지 않습니다. 어떤 전략도 당첨을 보장할 수 없으며, 항상 여유 자금 범위 내에서 즐기시기 바랍니다.</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="contact-container">
-            <h2>제휴 문의</h2>
-            <form class="contact-form" action="https://formspree.io/f/meepvgbg" method="POST">
-                <div class="form-group">
-                    <label for="company">회사명 / 성함</label>
-                    <input type="text" id="company" name="company" required placeholder="회사명 또는 성함을 입력하세요">
-                </div>
-                <div class="form-group">
-                    <label for="email">이메일</label>
-                    <input type="email" id="email" name="email" required placeholder="example@email.com">
-                </div>
-                <div class="form-group">
-                    <label for="phone">연락처</label>
-                    <input type="tel" id="phone" name="phone" placeholder="010-0000-0000">
-                </div>
-                <div class="form-group">
-                    <label for="message">문의 내용</label>
-                    <textarea id="message" name="message" required placeholder="제휴 관련 문의 내용을 작성해주세요"></textarea>
-                </div>
-                <button type="submit" class="submit-btn">문의하기</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- 하단 광고 -->
+    <!-- ===== 광고 2 (풍부한 콘텐츠 사이) ===== -->
     <div class="ad-container">
         <ins class="adsbygoogle"
              style="display:block"
@@ -272,63 +737,188 @@
              data-ad-slot="auto"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
 
+    <!-- ===== FAQ ===== -->
+    <section id="faq">
+        <div class="section">
+            <h2 class="section-title">자주 묻는 질문</h2>
+            <p class="section-subtitle">로또에 관해 가장 많이 궁금해하시는 질문과 답변을 모았습니다.</p>
+
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">로또 번호 생성기의 결과는 신뢰할 수 있나요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">본 사이트의 번호 생성기는 JavaScript의 Math.random() 함수를 사용하여 완전히 무작위로 번호를 생성합니다. 실제 로또 추첨과 동일한 수준의 랜덤성을 제공하며, 어떤 번호도 편향 없이 동일한 확률로 선택됩니다. 다만, 어떤 번호 생성 방식도 당첨을 보장하지는 않습니다.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">로또는 매주 몇 회까지 구매할 수 있나요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">오프라인 판매점에서는 구매 횟수에 별도 제한이 없지만, 1회 구매 시 최대 5게임(5,000원)까지 한 용지에 기록할 수 있습니다. 온라인(동행복권 웹사이트)에서는 1회당 최대 5,000원, 1일 최대 1만원까지 구매가 가능합니다.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">자동 번호와 수동 번호 중 어떤 것이 당첨 확률이 높나요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">수학적으로 자동과 수동의 당첨 확률은 완전히 동일합니다. 로또는 각 추첨이 독립적이며 모든 번호 조합의 당첨 확률이 같습니다. 다만, 역대 1등 당첨자 중 자동 선택 비율이 더 높은 것은 자동으로 구매하는 사람의 수가 더 많기 때문입니다.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">로또 당첨금에 세금이 부과되나요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">5만원 이하의 당첨금은 비과세이며, 5만원 초과 ~ 3억원 이하는 22%(소득세 20% + 지방소득세 2%), 3억원 초과분에 대해서는 33%(소득세 30% + 지방소득세 3%)의 세율이 적용됩니다. 세금은 당첨금 수령 시 자동으로 원천징수됩니다.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">당첨 번호가 같은 게 두 번 나올 수 있나요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">이론적으로 가능합니다. 매 추첨은 독립적인 사건이므로 이전에 나온 번호 조합이 다시 나올 확률은 처음 나올 확률과 동일합니다. 다만, 가능한 조합 수가 8,145,060가지이므로 실제로 동일한 조합이 반복될 가능성은 극히 낮습니다.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">로또 판매 시간과 추첨 시간은 언제인가요?</button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">오프라인 판매점 기준, 매주 일요일 오전 6시부터 토요일 오후 8시까지 판매합니다. 추첨은 매주 토요일 오후 8시 45분에 MBC에서 생방송으로 진행됩니다. 당첨 결과는 추첨 직후 동행복권 공식 웹사이트에서도 확인할 수 있습니다.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 제휴 문의 ===== -->
+    <section class="section-alt" id="contact">
+        <div class="section">
+            <h2 class="section-title" style="text-align:center;">제휴 문의</h2>
+            <p class="section-subtitle" style="text-align:center;">비즈니스 제휴 및 협업에 관한 문의를 환영합니다.</p>
+
+            <div class="contact-section">
+                <form class="contact-form" action="https://formspree.io/f/meepvgbg" method="POST">
+                    <div class="form-group">
+                        <label for="company">회사명 / 성함</label>
+                        <input type="text" id="company" name="company" required placeholder="회사명 또는 성함을 입력하세요">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">이메일</label>
+                        <input type="email" id="email" name="email" required placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">연락처</label>
+                        <input type="tel" id="phone" name="phone" placeholder="010-0000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">문의 내용</label>
+                        <textarea id="message" name="message" required placeholder="제휴 관련 문의 내용을 작성해주세요"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">문의하기</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== 푸터 ===== -->
+    <footer>
+        <div class="footer-inner">
+            <ul class="footer-links">
+                <li><a href="about.html">사이트 소개</a></li>
+                <li><a href="privacy.html">개인정보처리방침</a></li>
+                <li><a href="terms.html">이용약관</a></li>
+                <li><a href="#contact">제휴 문의</a></li>
+            </ul>
+            <p class="footer-copy">&copy; 2026 LottoLab. 본 사이트는 로또 번호 참고용이며, 당첨을 보장하지 않습니다.</p>
+        </div>
+    </footer>
+
     <script>
-        // 테마 전환 함수
+        // 테마 전환
         function toggleTheme() {
             const body = document.body;
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', newTheme);
+            const current = body.getAttribute('data-theme');
+            const next = current === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
         }
 
-        // 로또 1세트 생성 함수
+        // 저장된 테마 복원
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) document.body.setAttribute('data-theme', saved);
+        })();
+
+        // 로또 1세트 생성
         function getLottoNumbers() {
             const nums = [];
-            while(nums.length < 6) {
+            while (nums.length < 6) {
                 const n = Math.floor(Math.random() * 45) + 1;
-                if(!nums.includes(n)) nums.push(n);
+                if (!nums.includes(n)) nums.push(n);
             }
             return nums.sort((a, b) => a - b);
         }
 
-        // 공 객체 생성 함수
+        // 공 생성
         function createBall(num) {
             const ball = document.createElement('div');
             ball.className = 'ball';
             ball.innerText = num;
-            
             if (num <= 10) ball.classList.add('ball-1');
             else if (num <= 20) ball.classList.add('ball-11');
             else if (num <= 30) ball.classList.add('ball-21');
             else if (num <= 40) ball.classList.add('ball-31');
             else ball.classList.add('ball-41');
-            
             return ball;
         }
 
-        // 3세트 생성 실행 함수
-        function generateFiveGames() {
+        // 3게임 생성
+        function generateGames() {
             const display = document.getElementById('lotto-display');
-            display.innerHTML = ''; // 초기화
+            display.innerHTML = '';
 
-            for(let i = 0; i < 3; i++) {
+            for (let i = 0; i < 3; i++) {
                 const row = document.createElement('div');
                 row.className = 'lotto-row';
-                row.style.animationDelay = (i * 0.1) + 's'; // 순차적 등장 효과
+                row.style.animationDelay = (i * 0.1) + 's';
+
+                const label = document.createElement('span');
+                label.className = 'game-label';
+                label.textContent = String.fromCharCode(65 + i);
+                row.appendChild(label);
 
                 const numbers = getLottoNumbers();
-                numbers.forEach(num => {
-                    row.appendChild(createBall(num));
-                });
-
+                numbers.forEach(num => row.appendChild(createBall(num)));
                 display.appendChild(row);
             }
         }
+
+        // FAQ 토글
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const answer = item.querySelector('.faq-answer');
+
+            if (item.classList.contains('active')) {
+                item.classList.remove('active');
+                answer.style.maxHeight = null;
+            } else {
+                document.querySelectorAll('.faq-item.active').forEach(el => {
+                    el.classList.remove('active');
+                    el.querySelector('.faq-answer').style.maxHeight = null;
+                });
+                item.classList.add('active');
+                answer.style.maxHeight = answer.scrollHeight + 'px';
+            }
+        }
+
+        // 부드러운 스크롤
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    document.querySelector('.nav-links').classList.remove('open');
+                }
+            });
+        });
     </script>
 </body>
 </html>
